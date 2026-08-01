@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team India</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body style="margin:0">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+const C = {
+  bg: "#060D1F",
+  bg2: "#080F22",
+  bg3: "#030710",
+  card: "#0D1535",
+  saffron: "#FF6B1A",
+  saffronLight: "#FF9050",
+  blue: "#0033A0",
+  green: "#138808",
+};
+
+const PLAYERS = [
+  { id: 1, name: "Rohit Sharma", short: "ROHIT", role: "OPENING BATTER", jersey: 45, captain: true, stat: "10,709", statLabel: "ODI RUNS" },
+  { id: 2, name: "Virat Kohli", short: "VIRAT", role: "TOP ORDER BATTER", jersey: 18, stat: "13,906", statLabel: "ODI RUNS" },
+  { id: 3, name: "Jasprit Bumrah", short: "BUMRAH", role: "FAST BOWLER", jersey: 93, stat: "200+", statLabel: "INT'L WICKETS" },
+  { id: 4, name: "Shubman Gill", short: "SHUBMAN", role: "OPENING BATTER", jersey: 77, stat: "3,400+", statLabel: "INT'L RUNS" },
+  { id: 5, name: "Rishabh Pant", short: "PANT", role: "WICKETKEEPER", jersey: 17, stat: "5,280+", statLabel: "INT'L RUNS" },
+  { id: 6, name: "Hardik Pandya", short: "HARDIK", role: "ALL-ROUNDER", jersey: 228, stat: "100+", statLabel: "INT'L WICKETS" },
+  { id: 7, name: "Ravindra Jadeja", short: "JADEJA", role: "ALL-ROUNDER", jersey: 8, stat: "270+", statLabel: "TEST WICKETS" },
+  { id: 8, name: "Yashasvi Jaiswal", short: "JAISWAL", role: "OPENING BATTER", jersey: 96, stat: "2,000+", statLabel: "INT'L RUNS" },
+  { id: 9, name: "KL Rahul", short: "KL RAHUL", role: "WICKETKEEPER", jersey: 1, stat: "4,300+", statLabel: "ODI RUNS" },
+];
+
+const ACHIEVEMENTS = [
+  { number: "2", label: "ODI WORLD CUP TITLES", year: "1983 · 2011" },
+  { number: "2", label: "T20 WORLD CUP TITLES", year: "2007 · 2024" },
+  { number: "1", label: "CHAMPIONS TROPHY", year: "2025" },
+  { number: "#1", label: "ICC RANKINGS PEAK", year: "Test & ODI" },
+];
+
+const MATCHES = [
+  { opp: "AUS", oppFull: "Australia", venue: "Wankhede, Mumbai", date: "15 Sep 2025", fmt: "ODI", result: "WON", indScore: "347/6", oppScore: "298/9" },
+  { opp: "ENG", oppFull: "England", venue: "N. Modi Stadium", date: "1 Oct 2025", fmt: "T20I", result: "WON", indScore: "198/4", oppScore: "186/7" },
+  { opp: "SA", oppFull: "South Africa", venue: "Chepauk, Chennai", date: "20 Oct 2025", fmt: "TEST", result: "UPCOMING" },
+];
+
+function AshokaChakra({ size = 200, color = "#FF6B1A", opacity = 1 }) {
+  const n = 24, cx = 100, cy = 100, ro = 90, ri = 18;
+  return (
+    <svg width={size} height={size} viewBox="0 0 200 200" style={{ opacity, display: "block", flexShrink: 0 }}>
+      <circle cx={cx} cy={cy} r={ro} stroke={color} strokeWidth={3.5} fill="none" />
+      <circle cx={cx} cy={cy} r={ri} stroke={color} strokeWidth={3} fill="none" />
+      {Array.from({ length: n }).map((_, i) => {
+        const a = ((i * 360) / n - 90) * (Math.PI / 180);
+        return (
+          <line key={i}
+            x1={cx + ri * Math.cos(a)} y1={cy + ri * Math.sin(a)}
+            x2={cx + ro * Math.cos(a)} y2={cy + ro * Math.sin(a)}
+            stroke={color} strokeWidth={1.6}
+          />
+        );
+      })}
+    </svg>
+  );
+}
+
+function Tricolor({ style }) {
+  return (
+    <div style={{ display: "flex", height: 5, ...style }}>
+      <div style={{ flex: 1, background: "#FF6B1A" }} />
+      <div style={{ flex: 1, background: "#fff" }} />
+      <div style={{ flex: 1, background: "#138808" }} />
+    </div>
+  );
+}
+
+function App() {
+  const [counts, setCounts] = useState([0, 0, 0]);
+
+  useEffect(() => {
+    const targets = [530, 1400, 6];
+    const steps = 80;
+    let step = 0;
+    const t = setInterval(() => {
+      step++;
+      const eased = 1 - Math.pow(1 - step / steps, 3);
+      setCounts(targets.map((v) => Math.round(v * eased)));
+      if (step >= steps) clearInterval(t);
+    }, 30);
+    return () => clearInterval(t);
+  }, []);
+
+  const [w, f, ic] = counts;
+
+  return (
+    <div style={{ fontFamily: "'Rajdhani', sans-serif", background: C.bg, color: "#fff", minHeight: "100vh", overflowX: "hidden" }}>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Barlow+Condensed:wght@300;400;600;700;900&display=swap');
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @keyframes spin    { to { transform: rotate(360deg);  } }
+        @keyframes spinRev { to { transform: rotate(-360deg); } }
+        @keyframes fadeUp  { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse   { 0%,100% { opacity:.05 } 50% { opacity:.09 } }
+
+        .spin     { animation: spin    35s linear infinite; }
+        .spinRev  { animation: spinRev 50s linear infinite; }
+        .pulseAni { animation: pulse    6s ease-in-out infinite; }
+
+        .f1 { animation: fadeUp .8s          ease both; }
+        .f2 { animation: fadeUp .8s  .15s    ease both; }
+        .f3 { animation: fadeUp .8s  .30s    ease both; }
+        .f4 { animation: fadeUp .8s  .45s    ease both; }
+        .f5 { animation: fadeUp .8s  .60s    ease both; }
+
+        .navLink {
+          color: rgba(255,255,255,.62);
+          font-family: 'Barlow Condensed', sans-serif;
+          font-size: 13px; font-weight: 700;
+          letter-spacing: 2.5px; text-transform: uppercase;
+          cursor: pointer; transition: color .2s;
+        }
+        .navLink:hover { color: #FF6B1A; }
+
+        .btnP {
+          background: linear-gradient(135deg,#FF6B1A,#FF9050);
+          color: #fff; border: none;
+          padding: 13px 38px;
+          font-family: 'Barlow Condensed', sans-serif;
+          font-size: 14px; font-weight: 700;
+          letter-spacing: 3px; text-transform: uppercase;
+          cursor: pointer; border-radius: 4px;
+          transition: transform .2s, box-shadow .2s;
+        }
+        .btnP:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,107,26,.45); }
+
+        .btnO {
+          background: transparent; color: #fff;
+          border: 1px solid rgba(255,255,255,.24);
+          padding: 13px 38px;
+          font-family: 'Barlow Condensed', sans-serif;
+          font-size: 14px; font-weight: 700;
+          letter-spacing: 3px; text-transform: uppercase;
+          cursor: pointer; border-radius: 4px;
+          transition: all .2s;
+        }
+        .btnO:hover { border-color: #FF6B1A; color: #FF6B1A; }
+
+        .pc {
+          background: linear-gradient(145deg,#0D1535,#0A1028);
+          border: 1px solid rgba(255,107,26,.1);
+          border-radius: 14px; padding: 28px;
+          cursor: pointer; position: relative; overflow: hidden;
+          transition: transform .3s, border-color .3s, box-shadow .3s;
+        }
+        .pc:hover {
+          transform: translateY(-8px);
+          border-color: rgba(255,107,26,.45);
+          box-shadow: 0 24px 56px rgba(255,107,26,.15);
+        }
+        .pc::after {
+          content:''; position: absolute;
+          top:0; left:0; right:0; height: 3px;
+          background: linear-gradient(90deg,#FF6B1A,#FF9050);
+          transform: scaleX(0); transform-origin: left;
+          transition: transform .3s;
+        }
+        .pc:hover::after { transform: scaleX(1); }
+
+        .ac {
+          background: linear-gradient(145deg,#0D1535,#0A1028);
+          border: 1px solid rgba(255,107,26,.14);
+          border-radius: 12px; padding: 36px 28px; text-align: center;
+          transition: transform .3s, box-shadow .3s;
+        }
+        .ac:hover { transform: translateY(-6px); box-shadow: 0 16px 44px rgba(255,107,26,.18); }
+
+        .mc {
+          background: linear-gradient(145deg,#0D1535,#0A1028);
+          border: 1px solid rgba(255,255,255,.07);
+          border-radius: 14px; padding: 26px 36px;
+          display: flex; align-items: center;
+          justify-content: space-between; flex-wrap: wrap; gap: 20px;
+          transition: transform .3s, border-color .3s;
+        }
+        .mc:hover { transform: translateY(-4px); border-color: rgba(255,107,26,.25); }
+
+        .g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+        .g4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+
+        .htxt { font-size: 148px; }
+
+        @media (max-width: 960px) {
+          .g3 { grid-template-columns: repeat(2,1fr) !important; }
+          .g4 { grid-template-columns: repeat(2,1fr) !important; }
+        }
+        @media (max-width: 600px) {
+          .g3, .g4 { grid-template-columns: 1fr !important; }
+          .htxt { font-size: 78px !important; }
+          .navLinks { display: none !important; }
+        }
+      `}</style>
+
+      {/* ──────── NAV ──────── */}
+      <nav style={{
+        position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
+        background: "rgba(6,13,31,.9)", backdropFilter: "blur(22px)",
+        borderBottom: "1px solid rgba(255,255,255,.06)",
+        padding: "0 40px", height: 64,
+        display: "flex", alignItems: "center", justifyContent: "space-between",
+      }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <AshokaChakra size={34} color="#FF6B1A" opacity={1} />
+          <span style={{ fontFamily: "Bebas Neue", fontSize: 20, letterSpacing: 4, color: "#FF6B1A" }}>TEAM INDIA</span>
+        </div>
+        <div className="navLinks" style={{ display: "flex", gap: 36 }}>
+          {["Squad", "Records", "Matches", "Gallery"].map((l) => (
+            <span key={l} className="navLink">{l}</span>
+          ))}
+        </div>
+        <button className="btnP" style={{ padding: "8px 20px", fontSize: 12, letterSpacing: 2 }}>JAI HIND 🇮🇳</button>
+      </nav>
+
+      {/* ──────── HERO ──────── */}
+      <section style={{ minHeight: "100vh", position: "relative", display: "flex", alignItems: "center", paddingTop: 64, overflow: "hidden" }}>
+        {/* Backgrounds */}
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 72% 48%, rgba(0,51,160,.22) 0%, transparent 62%)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 18% 80%, rgba(255,107,26,.1) 0%, transparent 52%)" }} />
+        <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px)", backgroundSize: "70px 70px" }} />
+
+        {/* Spinning Chakras (positioning wrapper → animation wrapper) */}
+        <div style={{ position: "absolute", right: -160, top: "50%", marginTop: -380 }}>
+          <div className="spin" style={{ opacity: .055 }}>
+            <AshokaChakra size={760} color="#fff" opacity={1} />
+          </div>
+        </div>
+        <div style={{ position: "absolute", right: 90, top: "50%", marginTop: -210 }}>
+          <div className="spinRev" style={{ opacity: .04 }}>
+            <AshokaChakra size={420} color="#FF6B1A" opacity={1} />
+          </div>
+        </div>
+
+        {/* Hero content */}
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "80px 40px", width: "100%", position: "relative", zIndex: 2 }}>
+          <div className="f1" style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 22 }}>
+            <Tricolor style={{ width: 40, flexShrink: 0 }} />
+            <span style={{ fontFamily: "Barlow Condensed", fontSize: 12, fontWeight: 700, letterSpacing: 4, color: "#FF6B1A", textTransform: "uppercase" }}>
+              Indian Cricket Team · Est. 1932
+            </span>
+          </div>
+
+          <div className="f2">
+            <h1 className="htxt" style={{
+              fontFamily: "Bebas Neue", lineHeight: .88,
+              letterSpacing: 4, margin: "0 0 24px",
+            }}>
+              <span style={{ display: "block", color: "#fff" }}>TEAM</span>
+              <span style={{ display: "block", color: "#FF6B1A", textShadow: "0 0 100px rgba(255,107,26,.4)" }}>INDIA</span>
+            </h1>
+          </div>
+
+          <div className="f3">
+            <p style={{ fontSize: 18, color: "rgba(255,255,255,.55)", maxWidth: 480, lineHeight: 1.7, marginBottom: 44, fontWeight: 500 }}>
+              The Men in Blue. World Champions. India's finest cricketers, representing a billion hearts on the global stage.
+            </p>
+          </div>
+
+          <div className="f4" style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+            <button className="btnP">Explore Squad</button>
+            <button className="btnO">View Records</button>
+          </div>
+
+          <div className="f5" style={{ display: "flex", gap: 56, marginTop: 80, flexWrap: "wrap" }}>
+            {[
+              { val: w,  suf: "+",   label: "ODI Victories" },
+              { val: f,  suf: "M+",  label: "Fans Worldwide" },
+              { val: ic, suf: "",    label: "ICC Titles" },
+            ].map((s, i) => (
+              <div key={i}>
+                <div style={{ fontFamily: "Bebas Neue", fontSize: 60, color: "#FF6B1A", lineHeight: 1, letterSpacing: 2 }}>
+                  {s.val}{s.suf}
+                </div>
+                <div style={{ fontFamily: "Barlow Condensed", fontSize: 12, fontWeight: 700, letterSpacing: 3, color: "rgba(255,255,255,.42)", textTransform: "uppercase", marginTop: 4 }}>
+                  {s.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom tricolor stripe */}
+        <Tricolor style={{ position: "absolute", bottom: 0, left: 0, right: 0 }} />
+      </section>
+
+      {/* ──────── ACHIEVEMENTS ──────── */}
+      <section style={{ padding: "100px 40px", background: C.bg2 }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: 60 }}>
+            <span style={{ fontFamily: "Barlow Condensed", fontSize: 12, fontWeight: 700, letterSpacing: 4, color: "#FF6B1A", display: "block", marginBottom: 12, textTransform: "uppercase" }}>World Class</span>
+            <h2 style={{ fontFamily: "Bebas Neue", fontSize: 56, letterSpacing: 3 }}>
+              GLORY &amp; <span style={{ color: "#FF6B1A" }}>HONOURS</span>
+            </h2>
+          </div>
+          <div className="g4">
+            {ACHIEVEMENTS.map((a, i) => (
+              <div key={i} className="ac">
+                <div style={{ fontFamily: "Bebas Neue", fontSize: 84, color: "#FF6B1A", lineHeight: 1, marginBottom: 14 }}>{a.number}</div>
+                <div style={{ fontFamily: "Barlow Condensed", fontSize: 13, fontWeight: 700, letterSpacing: 2, color: "#fff", marginBottom: 8, textTransform: "uppercase" }}>{a.label}</div>
+                <div style={{ fontFamily: "Rajdhani", fontSize: 13, color: "rgba(255,255,255,.36)", fontWeight: 500 }}>{a.year}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ──────── SQUAD ──────── */}
+      <section style={{ padding: "100px 40px", background: C.bg }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: 60 }}>
+            <span style={{ fontFamily: "Barlow Condensed", fontSize: 12, fontWeight: 700, letterSpacing: 4, color: "#FF6B1A", display: "block", marginBottom: 12, textTransform: "uppercase" }}>The Men in Blue</span>
+            <h2 style={{ fontFamily: "Bebas Neue", fontSize: 56, letterSpacing: 3 }}>
+              MEET THE <span style={{ color: "#FF6B1A" }}>SQUAD</span>
+            </h2>
+          </div>
+          <div className="g3">
+            {PLAYERS.map((p) => (
+              <div key={p.id} className="pc">
+                {/* Jersey watermark */}
+                <div style={{
+                  position: "absolute", right: 14, top: 8,
+                  fontFamily: "Bebas Neue", fontSize: 110, lineHeight: 1,
+                  color: "rgba(255,107,26,.065)", userSelect: "none", letterSpacing: -2,
+                }}>{p.jersey}</div>
+
+                <div style={{ position: "relative", zIndex: 1 }}>
+                  {p.captain && (
+                    <div style={{ marginBottom: 10 }}>
+                      <span style={{
+                        background: "#FF6B1A", color: "#fff",
+                        fontFamily: "Barlow Condensed", fontSize: 10, fontWeight: 700, letterSpacing: 2,
+                        padding: "3px 10px", borderRadius: 2,
+                      }}>CAPTAIN</span>
+                    </div>
+                  )}
+                  <div style={{ fontFamily: "Bebas Neue", fontSize: 38, letterSpacing: 2, color: "#fff", lineHeight: 1.1, marginBottom: 4 }}>{p.short}</div>
+                  <div style={{ fontFamily: "Rajdhani", fontSize: 13, color: "rgba(255,255,255,.48)", marginBottom: 12 }}>{p.name}</div>
+                  <div style={{
+                    display: "inline-block",
+                    fontFamily: "Barlow Condensed", fontSize: 10, fontWeight: 700, letterSpacing: 3,
+                    color: "#FF6B1A", background: "rgba(255,107,26,.1)",
+                    padding: "3px 10px", borderRadius: 2, textTransform: "uppercase",
+                  }}>{p.role}</div>
+
+                  <div style={{
+                    display: "flex", justifyContent: "space-between", alignItems: "flex-end",
+                    borderTop: "1px solid rgba(255,255,255,.06)", marginTop: 20, paddingTop: 18,
+                  }}>
+                    <div>
+                      <div style={{ fontFamily: "Bebas Neue", fontSize: 28, color: "#fff", letterSpacing: 1 }}>{p.stat}</div>
+                      <div style={{ fontFamily: "Barlow Condensed", fontSize: 10, fontWeight: 700, letterSpacing: 2.5, color: "rgba(255,255,255,.32)", textTransform: "uppercase" }}>{p.statLabel}</div>
+                    </div>
+                    <div style={{ fontFamily: "Bebas Neue", fontSize: 13, letterSpacing: 2, color: "rgba(255,107,26,.45)", paddingBottom: 2 }}>#{p.jersey}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ──────── MATCHES ──────── */}
+      <section style={{ padding: "100px 40px", background: C.bg2 }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: 60 }}>
+            <span style={{ fontFamily: "Barlow Condensed", fontSize: 12, fontWeight: 700, letterSpacing: 4, color: "#FF6B1A", display: "block", marginBottom: 12, textTransform: "uppercase" }}>On the Field</span>
+            <h2 style={{ fontFamily: "Bebas Neue", fontSize: 56, letterSpacing: 3 }}>
+              RECENT <span style={{ color: "#FF6B1A" }}>FIXTURES</span>
+            </h2>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            {MATCHES.map((m, i) => (
+              <div key={i} className="mc">
+                <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+                  <div style={{ fontFamily: "Bebas Neue", fontSize: 32, color: "#FF6B1A", letterSpacing: 3, textShadow: "0 0 20px rgba(255,107,26,.35)" }}>IND</div>
+                  <div style={{ fontFamily: "Barlow Condensed", fontSize: 13, fontWeight: 700, color: "rgba(255,255,255,.22)", letterSpacing: 3 }}>VS</div>
+                  <div>
+                    <div style={{ fontFamily: "Bebas Neue", fontSize: 32, color: "#fff", letterSpacing: 3 }}>{m.opp}</div>
+                    <div style={{ fontFamily: "Rajdhani", fontSize: 12, color: "rgba(255,255,255,.38)" }}>{m.oppFull}</div>
+                  </div>
+                  {m.indScore && (
+                    <div style={{ marginLeft: 12, fontFamily: "Barlow Condensed", fontSize: 13, lineHeight: 1.6 }}>
+                      <div style={{ color: "#FF9050", fontWeight: 700 }}>{m.indScore}</div>
+                      <div style={{ color: "rgba(255,255,255,.4)" }}>{m.oppScore}</div>
+                    </div>
+                  )}
+                </div>
+                <div style={{ display: "flex", gap: 28, alignItems: "center", flexWrap: "wrap" }}>
+                  {[
+                    { lbl: "Venue", val: m.venue },
+                    { lbl: "Date",  val: m.date  },
+                    { lbl: "Format", val: m.fmt  },
+                  ].map(({ lbl, val }) => (
+                    <div key={lbl}>
+                      <div style={{ fontFamily: "Barlow Condensed", fontSize: 10, fontWeight: 700, letterSpacing: 3, color: "rgba(255,255,255,.32)", textTransform: "uppercase", marginBottom: 4 }}>{lbl}</div>
+                      <div style={{ fontFamily: "Rajdhani", fontSize: 14, fontWeight: 600, color: "#fff" }}>{val}</div>
+                    </div>
+                  ))}
+                  {m.result === "WON" ? (
+                    <span style={{
+                      background: "rgba(19,136,8,.14)", color: "#4DCA3A",
+                      border: "1px solid rgba(19,136,8,.3)",
+                      fontFamily: "Barlow Condensed", fontSize: 11, fontWeight: 700, letterSpacing: 2,
+                      padding: "5px 14px", borderRadius: 20,
+                    }}>WON ✓</span>
+                  ) : (
+                    <span style={{
+                      background: "rgba(255,107,26,.12)", color: "#FF9050",
+                      border: "1px solid rgba(255,107,26,.3)",
+                      fontFamily: "Barlow Condensed", fontSize: 11, fontWeight: 700, letterSpacing: 2,
+                      padding: "5px 14px", borderRadius: 20,
+                    }}>UPCOMING</span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ──────── QUOTE ──────── */}
+      <section style={{ padding: "110px 40px", background: C.bg, position: "relative", overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: "50%", top: "50%", marginLeft: -300, marginTop: -300 }}>
+          <div className="pulseAni">
+            <AshokaChakra size={600} color="#fff" opacity={.05} />
+          </div>
+        </div>
+        <div style={{ maxWidth: 800, margin: "0 auto", textAlign: "center", position: "relative", zIndex: 2 }}>
+          <div style={{ fontFamily: "Bebas Neue", fontSize: 96, color: "rgba(255,107,26,.14)", lineHeight: .8, marginBottom: -14, userSelect: "none" }}>"</div>
+          <p style={{ fontFamily: "Rajdhani", fontSize: 26, fontWeight: 600, color: "#fff", lineHeight: 1.65, marginBottom: 32 }}>
+            Cricket in India is not just a sport — it is a religion.<br />
+            And the Men in Blue are its gods.
+          </p>
+          <div style={{ fontFamily: "Barlow Condensed", fontSize: 13, fontWeight: 700, letterSpacing: 3, color: "#FF6B1A", textTransform: "uppercase" }}>— A Nation of One Billion Believers</div>
+          <Tricolor style={{ width: 120, margin: "36px auto 0" }} />
+        </div>
+      </section>
+
+      {/* ──────── FOOTER ──────── */}
+      <footer style={{ background: C.bg3, padding: "56px 40px 40px", borderTop: "1px solid rgba(255,255,255,.05)" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+          <Tricolor style={{ marginBottom: 48 }} />
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 24 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <AshokaChakra size={44} color="#FF6B1A" opacity={1} />
+              <div>
+                <div style={{ fontFamily: "Bebas Neue", fontSize: 26, letterSpacing: 4, color: "#FF6B1A" }}>TEAM INDIA</div>
+                <div style={{ fontFamily: "Barlow Condensed", fontSize: 11, fontWeight: 700, letterSpacing: 2.5, color: "rgba(255,255,255,.32)", textTransform: "uppercase" }}>Jai Hind 🇮🇳</div>
+              </div>
+            </div>
+            <div style={{ textAlign: "right" }}>
+              <div style={{ fontFamily: "Barlow Condensed", fontSize: 12, letterSpacing: 2, color: "rgba(255,255,255,.22)", textTransform: "uppercase", marginBottom: 6 }}>
+                © 2025 Team India Fan Tribute · All Rights Reserved
+              </div>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 8 }}>
+                <div style={{ width: 24, height: 2, background: "linear-gradient(90deg,#FF6B1A,#138808)" }} />
+                <span style={{
+                  fontFamily: "Rajdhani", fontSize: 14, fontWeight: 600,
+                  color: "rgba(255,255,255,.55)", letterSpacing: 1,
+                }}>
+                  Crafted by{" "}
+                  <span style={{ color: "#FF6B1A", fontWeight: 700 }}>Divy Darsheel</span>
+                  {" "}·{" "}
+                  <span style={{ color: "rgba(255,255,255,.38)" }}>Patna 🇮🇳</span>
+                </span>
+                <div style={{ width: 24, height: 2, background: "linear-gradient(90deg,#138808,#FF6B1A)" }} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
